@@ -20,6 +20,8 @@ Once the goal and scope are clear, the model plans the checks it would normally 
 
 If the final review would require evaluating several decisions at once, the model considers which can be assessed separately. When this makes review easier, it suggests splitting the task. Its plan states the result of each part, the order required by dependencies, and how to verify that the parts together deliver the original outcome.
 
+The model checks whether the task mixes several pieces of work. A separate piece of work is one without which the result of the task stays correct. Often it is technical debt: code that is no longer needed or is more complex than the task requires. Such debt brings exceptions and special cases into the solution. The model suggests moving such work into a separate stage. If the stage simplifies the solution of the task, the model suggests doing it first, otherwise after the task.
+
 ### Choosing a solution and setting the scope of the change
 
 Before examining individual edits, the model works out the most direct way to meet the goal within its constraints. It looks for the required behavior in the project and the libraries and frameworks already in use. It uses a suitable mechanism when one exists. If a project component already does part of the job, the model extends it when the change fits its purpose and preserves the guarantees for other callers.

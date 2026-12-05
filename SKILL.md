@@ -27,7 +27,7 @@ Use [human-writing](https://github.com/anton-vinogradov/human-writing) for all w
 
 Determine the intended outcome and how to check that the entire task is complete. Compare the request with the goal of the parent task, the requirements of related tasks, and the project's current state. Check the assumptions, whether the requirements are compatible, and whether the plan can work. Look for missing information in the project and related tasks first. If information is still missing, ask the user a specific question and explain which decision depends on the answer.
 
-If parts of the change are easier to review separately, propose a plan for splitting the task. Give the result of each part, their order and dependencies, and a check for the whole task.
+If parts of the change are easier to review separately, propose a plan for splitting the task. Give the result of each part, their order and dependencies, and a check for the whole task. Check whether the task mixes several pieces of work. If exceptions for technical debt complicate the solution, propose moving its removal into a separate stage: first if that simplifies the task, otherwise after it.
 
 ### The choice of solution and the scope of edits
 
