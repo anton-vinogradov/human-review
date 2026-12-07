@@ -11,7 +11,7 @@ Start by reviewing the task itself. Add the criteria below to your usual review 
 
 After making fixes, reread the entire diff from the original version to the current one. Trace the affected behavior, run the relevant checks, and repeat the review while you can still fix defects. Check whether the task, code, and tests explain the result without the chat history. Express the conditions that determine behavior in the code or tests. Explain a non-obvious constraint and its reason where it applies.
 
-If one issue needs a decision from the user, continue with independent fixes. Report what you fixed and checked. For each remaining defect, describe a reachable scenario, the consequence, the evidence, and why it remains. If you could not run a check, say which conclusion is still unverified. A review can finish with no findings.
+If one issue needs a decision from the user, continue with independent fixes. Report what you fixed and checked. For each remaining defect, describe a reachable scenario, the consequence, the evidence, and why it remains. Before you report, check each of your findings in a separate pass, as if someone else had made it: find the code that confirms it, and correct or drop the finding if the code does not. If you could not run a check, say which conclusion is still unverified. A review can finish with no findings.
 
 ## Before the review
 
@@ -82,6 +82,8 @@ Extract repeated actions into an operation when it reduces code and each call ma
 Place fragments that need to be compared near each other. Declare a variable close to its first use in the narrowest scope that needs it. Preserve the conditions, timing, order, and number of evaluations, along with resource lifetimes.
 
 Write actions as steps in the order they run and name intermediate results. A compact form packs several steps into one expression or passes an action to other code that decides when and how many times to run it. Use a compact form only when it makes what happens easier to understand than the steps do and does not noticeably slow execution.
+
+Read the change level by level along the calls, starting from the entry point: a test or a public operation. At each level, check that you can tell what happens and why from what is visible there: names, arguments, and documentation. For each word the change uses to name one of its concepts, list what it denotes in each place: in names, messages, and documentation. If the list holds different kinds of things, give each kind its own name and define it where a reader first meets it. If understanding a level requires looking into a call, fix the name or documentation of the call, or reconsider its boundary. In the report, give the list of terms and their meanings.
 
 Group related scenarios together in a test file. Choose an order that makes differences between adjacent cases visible and reduces the need to reconstruct the setup.
 
