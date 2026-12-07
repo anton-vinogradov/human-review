@@ -89,7 +89,7 @@ Group related scenarios together in a test file. Choose an order that makes diff
 
 ### Guarantee and coverage
 
-Name the behavior the test must establish under its stated conditions. Keep several steps in one test when together they prove that guarantee. Test independent guarantees separately, even when they share setup.
+Name the behavior the test must establish under its stated conditions. If you can name it only as a list of properties, each of which the program can break apart from the others, these are separate guarantees. Keep several steps in one test when together they prove that guarantee. Test independent guarantees separately, even when they share setup.
 
 Before adding a test, identify a reachable defect that existing tests would miss, including tests at other levels. If the scenario already exists, add the missing check for the same guarantee. Keep two similar tests when each detects a real defect the other would miss. For each production change, check whether a test would fail if the changed behavior broke.
 

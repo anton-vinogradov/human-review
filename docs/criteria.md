@@ -102,7 +102,7 @@ In a test file, the model orders scenarios so the next test rarely forces a chan
 
 ### Guarantee and coverage
 
-A guarantee is the behavior the program promises under given conditions. The model keeps steps together when they jointly verify one guarantee. It tests independent guarantees separately, even when they share setup.
+A guarantee is the behavior the program promises under given conditions. If the model can name the behavior only as a list of properties, each of which the program can break apart from the others, these are separate guarantees. In a test that combines them, the first failed check stops the test, so the other guarantees stay unchecked until it is fixed. The name of the failed test also does not tell which guarantee is broken. The model keeps steps together when they jointly verify one guarantee. It tests independent guarantees separately, even when they share setup.
 
 Before adding a test the model identifies a defect in the changed behavior that existing tests would miss. If a test already creates the right scenario and only needs an assertion for the same guarantee, the model extends it. It adds a separate test for a distinct scenario or guarantee when that coverage is missing.
 
