@@ -76,6 +76,8 @@ If the desired result occurs only as a side effect or the call also does unneces
 
 It introduces a separate operation when the new action has a different meaning or when combining actions would require reasoning through extra conditions to understand each call.
 
+The model gives variables, collection elements, and operation results the most specific type their values share. With such a type the reader sees what a value holds, and the compiler checks every use. A value of a general type makes the reader look for where it came from and forces a type cast, and a wrong cast fails only at run time. When an operation returns values of unrelated types, the caller has to work out which kind of value it got. The model checks whether such an operation combines several actions and redesigns its API so that each result has its own specific type.
+
 An adapter connects components with different calling conventions or data representations. Before removing it, the model checks what a direct call would require the caller to know or do. It keeps an adapter that performs a needed conversion or shields the caller from another component’s details. It removes the extra step when a direct call preserves the required behavior and is easier to read.
 
 ## 4. Shared code represents a shared rule

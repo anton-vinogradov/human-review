@@ -65,6 +65,8 @@ Choose an operation whose name expresses the intended action and whose contract 
 
 If the required outcome occurs only as a side effect, or the call performs extra actions, find or extract an operation for the intended action. Keep distinct actions separate when combining them adds conditions a reader must work through to understand either call.
 
+Give variables, collection elements, and operation results the most specific type their values share. If an operation returns values of unrelated types, check whether it combines several actions, and redesign its API so that each result has its own specific type.
+
 Before removing an adapter, determine what the caller would have to know about the other component to call it directly. Keep adapters that reconcile data formats, calling conventions, or guarantees. Remove the extra step when calling directly is simpler and preserves behavior.
 
 ## 4. Share code that expresses a shared rule
