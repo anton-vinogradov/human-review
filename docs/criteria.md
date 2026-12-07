@@ -88,6 +88,8 @@ The model extracts repeated actions into an operation when this reduces code and
 
 The model places code that needs to be read together close together when execution order permits. It declares a variable as close to its first use as possible, within the part of the code that needs the value. Placement accounts for when, under what conditions, and how often the value must be computed.
 
+The model writes actions as steps in the order they run and names intermediate results. A compact form packs several steps into one expression or passes an action to other code that decides when and how many times to run it. A reader of a compact form has to reconstruct the order of the steps and what each step receives and returns. In the step-by-step form this is visible, so extra work and missed cases stand out. The model uses a compact form only when it makes what happens easier to understand than the steps do and does not noticeably slow execution.
+
 In a test file, the model orders scenarios so the next test rarely forces a change of subject or a fresh analysis of the setup. A scenario describes the starting conditions, action, and expected outcome. Placing related scenarios together makes their differences and the purpose of each test easier to see.
 
 ## 6. One test verifies one guarantee
@@ -104,7 +106,9 @@ If simplifying a test changes the conditions for a failure or how its consequenc
 
 ### Scenario and starting conditions
 
-The test name tells which behavior is being checked. When the relationship between conditions, actions, and their order needs explanation, the model describes the scenario using Given/When/Then. Given gives the starting conditions, When the action, and Then the expected result.
+The test name tells which behavior is being checked. The test reads as a chain of steps: what it prepares, what it does with that, what result it gets, and which guarantee each check confirms. Along this chain the model checks that the test reaches the guarantee named in the test name and that every step is needed for it. A step that adds nothing to the guarantee is extra work, so the model removes it. If the chain does not reach the guarantee, the test does not confirm what it promises, so the model adds the missing step or check.
+
+When the relationship between conditions, actions, and their order needs explanation, the model describes the scenario using Given/When/Then. Given gives the starting conditions, When the action, and Then the expected result.
 
 The model chooses the test level that best shows why the initial conditions lead to the expected result. This can encompass one operation or several components together. Conditions that determine the result remain visible in the test. When a helper handles setup, its name and arguments show what conditions it creates.
 

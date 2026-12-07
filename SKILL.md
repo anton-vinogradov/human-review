@@ -77,6 +77,8 @@ Extract repeated actions into an operation when it reduces code and each call ma
 
 Place fragments that need to be compared near each other. Declare a variable close to its first use in the narrowest scope that needs it. Preserve the conditions, timing, order, and number of evaluations, along with resource lifetimes.
 
+Write actions as steps in the order they run and name intermediate results. A compact form packs several steps into one expression or passes an action to other code that decides when and how many times to run it. Use a compact form only when it makes what happens easier to understand than the steps do and does not noticeably slow execution.
+
 Group related scenarios together in a test file. Choose an order that makes differences between adjacent cases visible and reduces the need to reconstruct the setup.
 
 ## 6. One test checks one guarantee
@@ -91,7 +93,9 @@ When simplifying a test, preserve its ability to detect the original defect. For
 
 ### Scenario and setup
 
-Name the test for the behavior it checks. When the relationship between conditions, actions, and outcomes needs an explanation, describe it using Given/When/Then. Test at the level that most clearly shows how real conditions produce the result. Add a server, network, or other infrastructure only when the guarantee requires it.
+Name the test for the behavior it checks. Check that the test reads as a chain of steps: what it prepares, what it does with that, what result it gets, and which guarantee each check confirms. Use the chain to make sure the test reaches the guarantee named in the test name and that every step is needed for it. When the relationship between conditions, actions, and outcomes needs an explanation, describe it using Given/When/Then.
+
+Test at the level that most clearly shows how real conditions produce the result. Add a server, network, or other infrastructure only when the guarantee requires it.
 
 Keep every value that determines the result visible in the test. A helper's name and arguments should reveal the conditions it sets up. If a starting state is sufficient, establish that it is reachable. If the guarantee covers the transition into that state, exercise the transition. Make sure the code the test is meant to protect actually runs.
 
