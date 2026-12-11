@@ -4,7 +4,7 @@ These rules describe how the model turns user feedback into criteria for reviewi
 
 ## Which criteria belong here
 
-A criterion explains why the user prefers one of two valid solutions. If another criterion already explains the choice, or an ordinary review consistently produces the same result, a separate rule adds nothing.
+A criterion explains why the user prefers one of two valid solutions. If another criterion already explains the choice, or an ordinary review consistently produces the same result, a separate rule adds nothing. When a general rule already covers a missed bug, the model does not add a narrow rule for it. Extra narrow rules bloat the skill, so the model starts missing core requirements during review.
 
 ## How the model identifies the goal
 
@@ -12,11 +12,11 @@ The model starts with user feedback or an existing human-review rule. It works o
 
 ## How the model expresses a criterion
 
-The model describes the property that matters, how to recognize it and why it affects the choice. It identifies the conditions under which the decision would change. The wording should also apply to a different implementation that achieves the same goal.
+The model describes the property that matters, how to recognize it and why it affects the choice. It identifies the conditions under which the decision would change. The model generalizes a concrete case into a broad property of code or tests that holds across tasks.
 
 ## Where a criterion belongs
 
-The model looks for the closest existing criterion. If it already explains the same choice, it is sufficient. If a new case clarifies when that criterion applies, the model proposes an amendment. It places related ideas together and combines them when the wording still explains why two similar changes deserve different treatment.
+The model looks for the closest existing criterion. If it already explains the same choice, it is sufficient. If a new case clarifies when that criterion applies, the model proposes an amendment. If a narrow qualifier limits an existing rule, the model widens it instead of adding a new item. It places related ideas together and combines them when the wording still explains why two similar changes deserve different treatment.
 
 ## How the document reads
 
