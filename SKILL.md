@@ -113,7 +113,7 @@ In a failure test, verify that execution reached the intended operation. If the 
 
 Check an outcome observable when using the program or calling its code. Check an intermediate action on its own when the action itself is the promised guarantee.
 
-Do not repeat the branches of production code in a test to calculate the expected answer. If code untouched by the change can produce the same answer, compare the result with it. When comparing two calls, check that they processed real data instead of matching on an empty result. Leave what other components do with that result to their own tests. Do not add custom structs or conversions to a test when you can compare the result directly. Compare results of the same kind in the same form across neighboring tests.
+Do not repeat the rules or branches of production code in a test. If code untouched by the change can produce the same answer, compare the result with it. When comparing two calls, also check that they processed data and the answer fits the tested case. Leave what other components do with that result to their own tests. Do not add custom structs or conversions to a test when you can compare the result directly. Compare results of the same kind in the same form across neighboring tests.
 
 If the result is already available, check it immediately. Otherwise, wait for the required event or state. A timeout bounds the wait if the event never arrives. Check that the clock used for the timeout advances in the test. Account for execution pauses on a slow machine. When the requirement specifies a deadline, test that deadline.
 
