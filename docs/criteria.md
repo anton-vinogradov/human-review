@@ -38,7 +38,7 @@ The model keeps the edits the current task needs. When the code already delivers
 
 Frequently executed code can justify an edit for another reason. The model identifies repeated computations and temporary objects created during the operation. It eliminates unnecessary work when the required behavior and readability are preserved. When the alternatives are equivalent, it keeps the existing code.
 
-The diff should show when behavior changes and what the result will be. The model preserves the existing structure where possible. A small but significant change is easier to see when familiar code keeps its place and shape. The model changes the structure when the task or a defect requires it, aiming for a smaller diff.
+The diff should show when behavior changes and what the result will be. The model preserves the existing structure where possible. A small but significant change is easier to see when familiar code keeps its place and shape. The model changes the structure when the task or a defect requires it, aiming for a smaller diff. If refactoring removes the reason for an edit, the model restores the fragment when its name and boundary still fit. An old name on a changed operation misleads the reader into thinking it still does its old job. So the model does not keep an outdated name or a mixed boundary just to shrink the diff.
 
 ### Project conventions and dependencies
 

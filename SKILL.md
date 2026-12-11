@@ -39,7 +39,7 @@ Compare your outline with the proposed solution. For each new operation, branch,
 
 Change working code when you can say what will become easier to understand, verify, or modify. Prefer the solution with fewer conditions and relationships to keep in mind. On frequently executed paths, remove unnecessary calculations and temporary objects while preserving behavior and readability. Keep the existing implementation when the alternatives are equivalent.
 
-Preserve the familiar file structure and code order unless the task or a defect requires a change. Aim for a small diff that shows when and how behavior changes. If later edits remove the reason for an earlier change, restore the original fragment. For a substantial redesign, walk through a concrete execution and explain what became simpler.
+Preserve the familiar file structure and code order unless the task or a defect requires a change. Aim for a small diff that shows when and how behavior changes. If the reason for an edit disappears and the old name and boundary still fit, restore the original fragment. Do not keep an outdated name or a boundary that mixes actions just to shrink the diff. For a substantial redesign, walk through a concrete execution and explain what became simpler.
 
 ### Project conventions and dependencies
 
