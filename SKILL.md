@@ -83,7 +83,9 @@ Place fragments that need to be compared near each other. Declare a variable clo
 
 Write actions as steps in the order they run and name intermediate results. A compact form packs several steps into one expression or passes an action to other code that decides when and how many times to run it. Use a compact form only when it makes what happens easier to understand than the steps do and does not noticeably slow execution.
 
-Read the change level by level along the calls, starting from the entry point: a test or a public operation. At each level, check that you can tell what happens and why from what is visible there: names, arguments, and documentation. For each word the change uses to name one of its concepts, list what it denotes in each place: in names, messages, and documentation. If the list holds different kinds of things, give each kind its own name and define it where a reader first meets it. If understanding a level requires looking into a call, fix the name or documentation of the call, or reconsider its boundary. In the report, give the list of terms and their meanings.
+Read the change level by level along the calls, starting from the entry point: a test or a public operation. At each level, reconstruct the steps only from visible names, arguments, types, and documentation. Do not fill in from memory what you know from the bodies of called operations. If a call hides an action or condition that this level relies on, split the operations. Keep details inside the call when they only carry out its one promised action. When the boundary is right but the call's role is unclear, fix its name, signature, or documentation.
+
+For each word the change uses to name one of its concepts, list what it denotes in each place: in names, messages, and documentation. If the list holds different kinds of things, give each kind its own name and define it where a reader first meets it. In the report, give the list of terms and their meanings.
 
 Group related scenarios together in a test file. Choose an order that makes differences between adjacent cases visible and reduces the need to reconstruct the setup.
 
