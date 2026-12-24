@@ -37,7 +37,11 @@ An existing project mechanism is one option, not a pattern to copy by default: a
 
 Compare your outline with the proposed solution. For each new operation, branch, setting, and piece of state, find what relies on it and what would be lost without it. Simplify when all required guarantees hold. If the proposed approach cannot work, find another way within scope. When you need additional permission, explain why and request it before taking the action that requires it. If a choice changes the goal, scope, or expected behavior, explain the options and consequences, recommend one, and let the user decide.
 
-Only make or request edits needed to complete the task, verify the result, or preserve existing guarantees. Check related code and tests for the same defect. Include confirmed cases that share the same cause and need the same fix. Respect the user's stated limits.
+At each review, determine the scope of the task from its description and the user's clarifications. Check the entire diff against that scope. Identify the goal of each edit. Assess edits that share a goal both individually and as a group. Check whether meeting that goal is necessary to complete the task, verify the result, or preserve existing guarantees.
+
+Check whether the solution changes system behavior outside the scope of the task. Identify any out-of-scope changes and explain why they can be omitted. If editing is allowed, remove your own unnecessary changes. Apply the same checks to fixes you request during review.
+
+Check related code and tests for the same defect. Include confirmed cases that share the same cause and need the same fix. Respect the user's stated limits.
 
 Raise incidental improvements separately. Do not make them a condition of approval. Include them only if the user expands the task.
 
